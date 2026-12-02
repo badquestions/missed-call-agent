@@ -1,0 +1,124 @@
+{
+  "+15555550100": {
+    "name": "Demo HVAC & Plumbing",
+    "trade": "HVAC and plumbing",
+    "service_area": "Long Island, NY",
+    "hours": "Mon-Fri 7am-6pm",
+    "owner_phone": "+15555550111",
+    "scheduling": {
+      "enabled": true,
+      "timezone": "America/New_York",
+      "slot_minutes": 60,
+      "days_ahead": 7,
+      "offer_count": 3,
+      "hours": {
+        "mon": [
+          "08:00",
+          "17:00"
+        ],
+        "tue": [
+          "08:00",
+          "17:00"
+        ],
+        "wed": [
+          "08:00",
+          "17:00"
+        ],
+        "thu": [
+          "08:00",
+          "17:00"
+        ],
+        "fri": [
+          "08:00",
+          "17:00"
+        ]
+      }
+    },
+    "triage": {
+      "enabled": true,
+      "owner_reply_window_minutes": 15,
+      "waitlist_claim_minutes": 30,
+      "quick_reply": true,
+      "waitlist": true,
+      "load": {
+        "tight_at": 1,
+        "full_at": 4
+      },
+      "priority_overrides": []
+    },
+    "reminders": {
+      "enabled": true,
+      "when": "day_before",
+      "time": "18:00"
+    }
+  },
+  "+15555550200": {
+    "name": "Demo Electric",
+    "trade": "electrical",
+    "service_area": "Long Island, NY",
+    "hours": "Mon-Fri 8am-5pm",
+    "owner_phone": "+15555550222"
+  },
+  "+15555550900": {
+    "name": "Your AI Install Co",
+    "support_owner": "Your AI Install Co",
+    "owner_phone": "+15555550909",
+    "note": "SUPPORT LINE. Point a Twilio number's Messaging webhook at /support/incoming, give that number to your clients. owner_phone is YOUR cell: escalations text you there."
+  },
+  "+15555550300": {
+    "name": "Indy Auto Works",
+    "trade": "auto repair",
+    "service_area": "Indianapolis, IN",
+    "hours": "Mon-Fri 8am-5pm",
+    "owner_phone": "+15555550333",
+    "ask_address": false,
+    "services": ["brakes", "oil changes", "tires", "battery and electrical", "engine diagnostics"],
+    "not_offered": ["body work", "paint", "transmission rebuilds"],
+    "notes": "Customers bring their car to the shop - never ask for a home address. Ask for the vehicle as part of intake, right after the name. Loaner cars are NOT available, don't promise one. Tow-ins welcome; text the owner's cell for tow-ins after hours.",
+    "intake": [
+      {"key": "vehicle", "label": "Vehicle", "ask": "What car is it - year, make and model?"}
+    ]
+  },
+  "+15555550700": {
+    "name": "Triage Test HVAC",
+    "trade": "HVAC and plumbing",
+    "service_area": "Long Island, NY",
+    "hours": "Open 7 days 8am-5pm",
+    "owner_phone": "+15555550711",
+    "scheduling": {
+      "enabled": true,
+      "timezone": "America/New_York",
+      "slot_minutes": 60,
+      "days_ahead": 7,
+      "offer_count": 3,
+      "hours": {
+        "mon": ["08:00", "17:00"],
+        "tue": ["08:00", "17:00"],
+        "wed": ["08:00", "17:00"],
+        "thu": ["08:00", "17:00"],
+        "fri": ["08:00", "17:00"],
+        "sat": ["08:00", "17:00"],
+        "sun": ["08:00", "17:00"]
+      }
+    },
+    "triage": {
+      "enabled": true,
+      "owner_reply_window_minutes": 15,
+      "waitlist_claim_minutes": 30,
+      "quick_reply": true,
+      "waitlist": true,
+      "load": {
+        "tight_at": 1,
+        "full_at": 4
+      },
+      "priority_overrides": [
+        {"match": "running toilet", "tier": "soon"}
+      ]
+    },
+    "reminders": {
+      "enabled": true,
+      "when": "day_before",
+      "time": "18:00"
+    }
+  }
+}

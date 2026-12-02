@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+httpx
+python-dotenv
+python-multipart
+pytest
+tzdata; sys_platform == "win32"  # Windows has no built-in timezone database; zoneinfo needs this for scheduling
