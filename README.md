@@ -4,9 +4,9 @@ A service business misses a call. The caller gets a text, describes the job, and
 
 ## Where it fits
 
-I?m building Symbiote around a local Ollama runtime, with a longer-term goal of assigning selected tasks to cloud models and bringing reviewed results back into local memory. This receptionist demonstrates one piece of that idea. You can swap the conversation provider and still use the same Python booking rules and local database.
+I'm building Symbiote around a local Ollama runtime, with a longer-term goal of assigning selected tasks to cloud models and bringing reviewed results back into local memory. This receptionist demonstrates one piece of that idea. You can swap the conversation provider and still use the same Python booking rules and local database.
 
-In a local Ollama run, a fictional caller reported a leaking sink, supplied an address and name, and selected the first available appointment. The owner?s console received the time and the intake summary. The scripted provider makes the same workflow repeatable in tests.
+In a local Ollama run, a fictional caller reported a leaking sink, supplied an address and name, and selected the first available appointment. The owner's console received the time and the intake summary. The scripted provider makes the same workflow repeatable in tests.
 
 ## Try a missed call
 
@@ -18,16 +18,16 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\python -m scripts.simulate
 ```
 
-At the customer prompt, try ?My kitchen sink is leaking.? Answer the follow-up questions and watch which messages go to the caller and which go to the owner. A blank line ends the demo.
+At the customer prompt, try “My kitchen sink is leaking.” Answer the follow-up questions and watch which messages go to the caller and which go to the owner. A blank line ends the demo.
 
 ## How a call becomes a booking
 
 | Step | What the system does | Where to look |
 | --- | --- | --- |
 | Missed call | Rings the owner first. An unanswered call starts intake for the business that was dialed. | [Voice and SMS webhooks](app/main.py) |
-| Intake | The model interprets the reply. Python tracks required fields, opt-outs, and which action is allowed next. Each business can define its own questions. | [Conversation logic](app/agent.py) ? [Example businesses](config/businesses.example.json) |
-| Booking | Scheduling code calculates openings from business hours and existing appointments. The selected slot and conversation state are stored in SQLite. | [Availability](app/schedule.py) ? [Database](app/db.py) |
-| Follow-up | The owner receives the lead summary. Configured businesses can use waitlists, priority triage, and appointment reminders. | [Triage](app/triage.py) ? [Reminders](app/reminders.py) |
+| Intake | The model interprets the reply. Python tracks required fields, opt-outs, and which action is allowed next. Each business can define its own questions. | [Conversation logic](app/agent.py) · [Example businesses](config/businesses.example.json) |
+| Booking | Scheduling code calculates openings from business hours and existing appointments. The selected slot and conversation state are stored in SQLite. | [Availability](app/schedule.py) · [Database](app/db.py) |
+| Follow-up | The owner receives the lead summary. Configured businesses can use waitlists, priority triage, and appointment reminders. | [Triage](app/triage.py) · [Reminders](app/reminders.py) |
 
 ## Run with a local model
 
